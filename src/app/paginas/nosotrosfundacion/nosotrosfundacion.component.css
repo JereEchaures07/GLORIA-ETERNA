@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.nosotros-container {
+  position: relative;
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(180deg, #e0f7fa, #fdfbfb);
+  color: #023047;
+  padding: 2rem;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+/* 🎈 Fondo animado de burbujas */
+.bubble {
+  position: absolute;
+  bottom: -150px;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 30%, rgba(173,216,230,0.5) 70%);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: floatUp 12s infinite ease-in;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Crear distintas burbujas con tamaños y velocidades */
+.bubble:nth-child(1) { width: 80px; height: 80px; left: 10%; animation-delay: 0s; animation-duration: 14s; }
+.bubble:nth-child(2) { width: 100px; height: 100px; left: 30%; animation-delay: 2s; animation-duration: 12s; }
+.bubble:nth-child(3) { width: 60px; height: 60px; left: 50%; animation-delay: 4s; animation-duration: 10s; }
+.bubble:nth-child(4) { width: 120px; height: 120px; left: 70%; animation-delay: 6s; animation-duration: 16s; }
+.bubble:nth-child(5) { width: 90px; height: 90px; left: 85%; animation-delay: 3s; animation-duration: 13s; }
+
+/* SECCIONES */
+section {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4rem 0;
+  flex-wrap: wrap;
+  gap: 2rem;
+  transition: all 0.5s ease-in-out;
+}
+
+h1, h2, h3 {
+  color: #0077b6;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.4rem;
+  color: #0096c7;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.cita {
+  font-style: italic;
+  background: #caf0f8;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #90e0ef, #caf0f8);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.hero-text {
+  flex: 1 1 50%;
+}
+
+.hero-image {
+  flex: 1 1 40%;
+}
+
+/* GRADIENT SECTIONS */
+.gradient-section {
+  background: linear-gradient(90deg, #f8f9fa, #e0f7fa);
+  border-radius: 25px;
+  padding: 2rem;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* IMÁGENES */
+.image-block img {
+  width: 100%;
+  border-radius: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.image-block img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* LISTAS */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  background: #ade8f4;
+  margin: 0.5rem 0;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  color: #023e8a;
+  transition: 0.3s;
+}
+
+ul li:hover {
+  background: #90e0ef;
+}
+
+/* LÍNEAS DE TRABAJO */
+.lineas {
+  text-align: center;
+  margin-top: 5rem;
+}
+
+.lineas-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.linea-card {
+  background: #ffffff;
+  border-radius: 25px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 300px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.linea-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.linea-card img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.linea-card h3 {
+  margin-top: 1rem;
+}
+
+/* ANIMACIÓN SCROLL */
+.fade-section {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s ease-out;
+}
+
+.fade-section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .text-block, .image-block {
+    flex: 1 1 100%;
+  }
+
+  .lineas-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}

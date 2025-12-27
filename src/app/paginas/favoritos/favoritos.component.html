@@ -1,0 +1,50 @@
+<div class="page-container">
+
+  <h1>🧡 Favoritos</h1>
+
+  <!-- CUANDO NO HAY FAVORITOS -->
+  <div *ngIf="productosEnFavorito.length === 0">
+    <p>No hay productos en favoritos.</p>
+  </div>
+
+  <!-- TABLA DE FAVORITOS -->
+  <table class="matrix-table" *ngIf="productosEnFavorito.length > 0">
+    <thead>
+      <tr>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of productosEnFavorito; let i = index">
+        <td>
+          <img [src]="item.producto.imagen" alt="producto" />
+        </td>
+
+        <td>{{ item.producto.nombre }}</td>
+
+        <td>{{ item.producto.descripcion }}</td>
+
+        <td>{{ item.producto.precio | currency:'ARS':'symbol' }}</td>
+
+        <td>
+          <button (click)="eliminarDeFavoritos(item.producto.id)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- BOTÓN IR AL CARRITO -->
+  <div class="total-compra-container" *ngIf="productosEnFavorito.length > 0">
+    <button class="btn">
+      🛒 Ir al Carrito
+    </button>
+  </div>
+
+</div>

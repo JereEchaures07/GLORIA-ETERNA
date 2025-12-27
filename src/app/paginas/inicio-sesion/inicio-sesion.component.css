@@ -1,0 +1,220 @@
+:host {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #f4f4f4 0%, #ffffff 100%);
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor principal */
+.login-container {
+  width: 95%;
+  max-width: 500px;           /* un poco más ancho */
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 40px 35px;         /* menos padding exagerado */
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15), 0 4px 15px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2), 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Título */
+.titulo {
+  font-size: 2.2rem;         /* más equilibrado */
+  font-weight: 800;
+  color: #111;
+  text-align: center;
+  margin-bottom: 25px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+/* Botones sociales */
+.social-buttons {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  padding: 14px 0;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-google {
+  background-color: #db4437;
+}
+.btn-google:hover {
+  background-color: #b33629;
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(219,68,55,0.3);
+}
+
+.btn-facebook {
+  background-color: #1877f2;
+}
+.btn-facebook:hover {
+  background-color: #0f5bb5;
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(24,119,242,0.3);
+}
+
+.btn-social i {
+  font-size: 1.3rem;
+}
+
+/* Formulario */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Campos con iconos centrados */
+.campo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.campo input {
+  width: 100%;
+  padding: 14px 15px 14px 45px;  /* espacio para icono */
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1.05rem;
+  outline: none;
+  background-color: #f9f9f9;
+  color: #111;
+  transition: all 0.3s ease;
+}
+
+.campo input:focus {
+  border-color: #000;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.12);
+}
+
+.campo i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+  font-size: 1.2rem;
+  transition: color 0.3s ease;
+}
+
+.campo input:focus + i {
+  color: #000;
+}
+
+/* Mostrar/Ocultar contraseña */
+.campo button.show-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.campo button.show-pass:hover {
+  color: #111;
+}
+
+/* Botón principal */
+.btn-login {
+  width: 100%;
+  padding: 16px 0;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #111 0%, #333 100%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.swal-dark-popup {
+  border: 1px solid #0f0 !important;
+  box-shadow: 0 0 15px #0f0 !important;
+  border-radius: 12px !important;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #333 0%, #111 100%);
+  transform: scale(1.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Recordarme */
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Mensaje de error */
+.error-msg {
+  color: #b91c1c;
+  font-weight: 600;
+  text-align: center;
+  animation: shake 0.3s ease;
+}
+
+/* Registro */
+.registro-link {
+  text-align: center;
+  font-size: 1rem;
+}
+
+.registro-link a {
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.registro-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animación shake para error */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}

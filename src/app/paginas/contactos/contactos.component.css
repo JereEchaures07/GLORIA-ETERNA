@@ -1,0 +1,101 @@
+:host {
+  margin: 0;
+  padding: 20px;
+  background-color: #f4f4f4;
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contenedor principal */
+.form-matrix-container {
+  width: 90%;               /* más ancho en pantallas grandes */
+  max-width: 600px;         /* ancho máximo aumentado */
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 40px 30px;       /* menos padding vertical para hacerlo más compacto */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+/* Título */
+.form-matrix-container h2 {
+  font-size: 2.2rem;        /* un poco más pequeño para no exagerar */
+  font-weight: 900;
+  color: #111;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Formulario */
+form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Campos de formulario */
+.form-group {
+  position: relative;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px 12px 45px; /* padding reducido para hacerlo más compacto */
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1.05rem;
+  outline: none;
+  background-color: #f9f9f9;
+  color: #111;
+  transition: all 0.3s ease;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #000;
+  background-color: #fff;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+/* Iconos centrados verticalmente */
+.form-group i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #888;
+  pointer-events: none;
+  font-size: 1.2rem;
+}
+
+/* Botón de enviar */
+.btn-matrix-enviar {
+  width: 100%;
+  padding: 14px 0;          /* más compacto */
+  border-radius: 10px;
+  border: none;
+  background-color: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-matrix-enviar:hover {
+  background-color: #333;
+  transform: scale(1.03);
+}

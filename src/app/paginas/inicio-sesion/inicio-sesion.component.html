@@ -1,0 +1,60 @@
+<div class="login-container">
+  <h2 class="titulo">Iniciar sesión</h2>
+
+
+  <form (ngSubmit)="iniciarSesion()">
+    <!-- EMAIL -->
+    <div class="campo">
+      <i class="fa fa-envelope"></i>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Correo electrónico"
+        [(ngModel)]="usuario.email"
+        required
+      />
+    </div>
+
+    <!-- CONTRASEÑA -->
+    <div class="campo">
+      <i class="fa fa-lock"></i>
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        id="password"
+        name="password"
+        placeholder="Contraseña"
+        [(ngModel)]="usuario.password"
+        required
+      />
+      <button type="button" class="show-pass" (click)="togglePassword()">👁️</button>
+    </div>
+
+    <!-- Mensaje de error -->
+    <p *ngIf="error" class="error-msg">{{ error }}</p>
+
+    <!-- Botón ingresar -->
+    <button type="submit" class="btn-login">Ingresar</button>
+
+    <!-- Recordarme -->
+    <div class="remember">
+      <input type="checkbox" id="remember" [(ngModel)]="remember" name="remember">
+      <label for="remember">Recordarme</label>
+    </div>
+
+      <!-- Botones sociales separados -->
+  <div class="social-buttons">
+    <button type="button" class="btn-social btn-google">
+      <i class="fa-brands fa-google"></i> Google
+    </button>
+    <button type="button" class="btn-social btn-facebook">
+      <i class="fa-brands fa-facebook"></i> Facebook
+    </button>
+  </div>
+
+    <!-- Registro -->
+    <div class="registro-link">
+      <p>¿No tenés cuenta? <a href="/registro">Registrate aquí</a></p>
+    </div>
+  </form>
+</div>

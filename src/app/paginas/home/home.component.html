@@ -1,0 +1,167 @@
+<!-- 🏷️ CINTA DE NOVEDADES -->
+<div class="cinta-ofertas-full">
+  <div class="cinta-track">
+    <div class="cinta-item">🔥 Nuevas camisetas retro disponibles 🔥</div>
+    <div class="cinta-item">⚽ Envíos gratis a todo el país ⚽</div>
+    <div class="cinta-item">🏆 Colección 90s - Ediciones limitadas 🏆</div>
+    <div class="cinta-item">💥 Hasta 30% OFF en camisetas clásicas 💥</div>
+  </div>
+</div>
+
+<!-- 🎥 CAROUSEL DE IMÁGENES PRINCIPAL -->
+<div class="carousel-container">
+  <div class="carousel-slide"
+       [style.transform]="'translateX(-' + indexCarouselPrincipal * 100 + '%)'">
+    <img *ngFor="let img of imagenesCarousel"
+         [src]="img"
+         alt="Carousel Image" />
+  </div>
+
+  <button class="prev" (click)="prevCarousel()">&#10094;</button>
+  <button class="next" (click)="nextCarousel()">&#10095;</button>
+
+  <div class="carousel-indicators">
+    <span *ngFor="let img of imagenesCarousel; let i = index"
+          [class.active]="i === indexCarouselPrincipal"
+          (click)="goToSlide(i)">
+    </span>
+  </div>
+</div>
+
+<!-- 🌟 DESTACADOS -->
+<div class="productos-seccion" *ngIf="destacados.length > 0">
+  <h2 class="titulo-principal">🌟 DESTACADOS</h2>
+
+  <div class="destacados-wrapper">
+    <div class="carrusel-container">
+
+      <button class="carrusel-btn left" (click)="prev()">&#10094;</button>
+
+      <div class="carrusel-ventana">
+        <div class="carrusel-track"
+             [style.transform]="'translateX(-' + indexCarrusel * (100 / visibles) + '%)'">
+
+          <div class="carrusel-card" *ngFor="let producto of destacados">
+            <img [src]="producto.imagen"
+                 [alt]="producto.nombre"
+                 class="carrusel-img" />
+
+            <div class="card-info">
+              <h3 class="nombre">{{ producto.nombre }}</h3>
+              <p class="descripcion">{{ producto.descripcion }}</p>
+              <p class="precio">
+                {{ producto.precio | currency:'$':'symbol':'1.0-0' }}
+              </p>
+
+              <div class="btn-group">
+                <button class="btn-add"
+                        (click)="agregar(producto)">
+                  Agregar al carrito
+                </button>
+                <button class="btn-fav"
+                        (click)="agregarAfavorito(producto)">
+                  ❤️ Favoritos
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="carrusel-btn right" (click)="next()">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔥 OFERTAS -->
+<div class="productos-seccion" *ngIf="ofertas.length > 0">
+  <h2 class="titulo-principal">🔥 OFERTAS</h2>
+
+  <div class="destacados-wrapper">
+    <div class="carrusel-container">
+
+      <button class="carrusel-btn left" (click)="prevOfertas()">&#10094;</button>
+
+      <div class="carrusel-ventana">
+        <div class="carrusel-track"
+             [style.transform]="'translateX(-' + indexCarruselOfertas * (100 / visibles) + '%)'">
+
+          <div class="carrusel-card" *ngFor="let producto of ofertas">
+            <img [src]="producto.imagen"
+                 [alt]="producto.nombre"
+                 class="carrusel-img" />
+
+            <div class="card-info">
+              <h3 class="nombre">{{ producto.nombre }}</h3>
+              <p class="descripcion">{{ producto.descripcion }}</p>
+              <p class="precio">
+                {{ producto.precio | currency:'$':'symbol':'1.0-0' }}
+              </p>
+
+              <div class="btn-group">
+                <button class="btn-add"
+                        (click)="agregar(producto)">
+                  Agregar al carrito
+                </button>
+                <button class="btn-fav"
+                        (click)="agregarAfavorito(producto)">
+                  ❤️ Favoritos
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="carrusel-btn right" (click)="nextOfertas()">&#10095;</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🆕 NOVEDADES -->
+<div class="productos-seccion" *ngIf="novedades.length > 0">
+  <h2 class="titulo-principal">🆕 NOVEDADES</h2>
+
+  <div class="destacados-wrapper">
+    <div class="carrusel-container">
+
+      <button class="carrusel-btn left" (click)="prevNovedades()">&#10094;</button>
+
+      <div class="carrusel-ventana">
+        <div class="carrusel-track"
+             [style.transform]="'translateX(-' + indexCarruselNovedades * (100 / visibles) + '%)'">
+
+          <div class="carrusel-card" *ngFor="let producto of novedades">
+            <img [src]="producto.imagen"
+                 [alt]="producto.nombre"
+                 class="carrusel-img" />
+
+            <div class="card-info">
+              <h3 class="nombre">{{ producto.nombre }}</h3>
+              <p class="descripcion">{{ producto.descripcion }}</p>
+              <p class="precio">
+                {{ producto.precio | currency:'$':'symbol':'1.0-0' }}
+              </p>
+
+              <div class="btn-group">
+                <button class="btn-add"
+                        (click)="agregar(producto)">
+                  Agregar al carrito
+                </button>
+                <button class="btn-fav"
+                        (click)="agregarAfavorito(producto)">
+                  ❤️ Favoritos
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <button class="carrusel-btn right" (click)="nextNovedades()">&#10095;</button>
+    </div>
+  </div>
+</div>

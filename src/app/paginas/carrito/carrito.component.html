@@ -1,0 +1,142 @@
+<section class="cart-section">
+  <div class="container">
+
+    <!-- 🛒 TÍTULO -->
+    <h1 class="cart-title">Carrito de Compras</h1>
+
+    <!-- 🧺 CARRITO VACÍO -->
+    <div *ngIf="productosEncarrito.length === 0" class="empty-cart">
+      <p>No hay productos en el carrito</p>
+    </div>
+
+    <!-- 📦 TABLA -->
+    <div *ngIf="productosEncarrito.length > 0" class="cart-table-wrapper">
+
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Talle</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of productosEncarrito; let i = index">
+
+            <!-- Imagen -->
+            <td class="product-image" data-label="Imagen">
+              <img
+                [src]="item.producto.imagen"
+                [alt]="item.producto.nombre"
+              />
+            </td>
+
+            <!-- Nombre -->
+            <td class="product-name" data-label="Nombre">
+              {{ item.producto.nombre }}
+            </td>
+
+            <!-- Descripción -->
+            <td class="product-description" data-label="Descripción">
+              {{ item.producto.descripcion }}
+            </td>
+
+            <!-- Talle -->
+            <td class="product-talle" data-label="Talle">
+              {{ item.producto.talle || '—' }}
+            </td>
+
+            <!-- Precio -->
+            <td class="product-price" data-label="Precio">
+              {{ item.producto.precio | currency:'$':'symbol':'1.0-0' }}
+            </td>
+
+            <!-- Cantidad -->
+            <td class="product-quantity" data-label="Cantidad">
+              <div class="product-quantity-inner">
+                <button
+                  class="qty-btn"
+                  aria-label="Disminuir cantidad"
+                  (click)="quitarCantidad(i)"
+                >
+                  −
+                </button>
+
+                <span class="qty-number">
+                  {{ item.cantidad }}
+                </span>
+
+                <button
+                  class="qty-btn"
+                  aria-label="Aumentar cantidad"
+                  (click)="agregarCantidad(i)"
+                >
+                  +
+                </button>
+              </div>
+            </td>
+
+            <!-- Subtotal -->
+            <td class="product-subtotal" data-label="Subtotal">
+              {{ (item.producto.precio * item.cantidad) | currency:'$':'symbol':'1.0-0' }}
+            </td>
+
+            <!-- Acciones -->
+            <td class="product-actions" data-label="Acciones">
+              <button
+                class="btn-remove-text"
+                aria-label="Quitar del carrito"
+                (click)="eliminarProducto(item.id_detalle)"
+              >
+                <i class="fa-solid fa-trash"></i>
+                Quitar
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 💰 FOOTER -->
+      <div class="cart-footer">
+
+        <p>
+          Subtotal:
+          <strong>
+            {{ calcularTotal() | currency:'$':'symbol':'1.0-0' }}
+          </strong>
+        </p>
+
+        <p>
+          Envío:
+          <strong>
+            {{ envio | currency:'$':'symbol':'1.0-0' }}
+          </strong>
+        </p>
+
+        <p>
+          Total:
+          <strong>
+            {{ (calcularTotal() + envio) | currency:'$':'symbol':'1.0-0' }}
+          </strong>
+        </p>
+
+        <button
+          class="btn btn-primary btn-purchase"
+          (click)="irAformularioCompra()"
+        >
+          <i class="bi bi-cart-check"></i>
+          Realizar compra
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</section>

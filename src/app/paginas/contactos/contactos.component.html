@@ -1,0 +1,25 @@
+<div class="form-matrix-container">
+  <h2>Contacto</h2>
+  <form (submit)="enviarFormulario(contactForm)" #contactForm="ngForm">
+
+    <!-- NOMBRE -->
+    <div class="form-group">
+      <i class="fa fa-user"></i>
+      <input type="text" id="nombre" name="nombre" placeholder="Nombre" ngModel required />
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group">
+      <i class="fa fa-envelope"></i>
+      <input type="email" id="email" name="email" placeholder="Correo Electrónico" ngModel required />
+    </div>
+
+    <!-- MENSAJE -->
+    <div class="form-group">
+      <i class="fa fa-comment"></i>
+      <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje..." ngModel required></textarea>
+    </div>
+
+    <button type="submit" class="btn-matrix-enviar">Enviar Mensaje</button>
+  </form>
+</div>

@@ -1,0 +1,42 @@
+ <!-- 🔥 CINTA DE OFERTAS - ARRIBA DE TODO 🔥 -->
+<div class="cinta-ofertas-full">
+  <div class="cinta-track">
+    <div class="cinta-item">💥 BARCA 1995 - Oferta: $25.000 💥</div>
+    <div class="cinta-item">🚀 ARGENTINA 1994 - Oferta: $25.000 🚀</div>
+    <div class="cinta-item">🔋 SANTOS 2011 - Oferta: $25.000 🔋</div>
+    <div class="cinta-item">⚡ CAMISETAS RETRO DE FÚTBOL - Hasta 20% OFF ⚡</div>
+    <div class="cinta-item">🧠 Colección exclusiva de camisetas históricas 🧠</div>
+  </div>
+</div> <!-- SECCIÓN DE OFERTAS -->
+<section class="ofertas-section">
+  <div class="container">
+    <h2 class="titulo-matrix-glow text-center mb-4">🔥 Ofertas Especiales del Sistema 🔥</h2> <!-- Temporizador -->
+    <div class="contador-oferta text-center mb-4"> ⏳ Oferta termina en: <span id="oferta-timer">05:00</span> </div>
+    <div class="ofertas-container"> <!-- Oferta 1 -->
+      <div class="oferta-card"> <img src="img_7581-8903aa0ecbb0c00df817561608740362-1024-1024.webp" alt="Barca 1995">
+        <div class="oferta-info">
+          <div class="nombre">BARCA 1995</div>
+          <div class="descripcion">Camiseta retro del Barcelona, clásica y elegante.</div>
+          <div class="precio-original">$30.000</div>
+          <div class="precio-oferta">$25.000</div> <button class="btn-comprar">Comprar</button>
+        </div>
+      </div> <!-- Oferta 2 -->
+      <div class="oferta-card"> <img src="img_8161-3bd38fb0a741a05a7f17580655658380-1024-1024.webp"
+          alt="Argentina 1994">
+        <div class="oferta-info">
+          <div class="nombre">ARGENTINA 1994</div>
+          <div class="descripcion">Camiseta histórica de la selección argentina del 94.</div>
+          <div class="precio-original">$30.000</div>
+          <div class="precio-oferta">$25.000</div> <button class="btn-comprar">Comprar</button>
+        </div>
+      </div> <!-- Oferta 3 -->
+      <div class="oferta-card"> <img src="img_7259-8d5c6c24fb29a5b36b17552308732938-1024-1024.webp" alt="Santos 2011">
+        <div class="oferta-info">
+          <div class="nombre">SANTOS 2011</div>
+          <div class="descripcion">Camiseta retro del Santos FC, edición 2011.</div>
+          <div class="precio-original">$30.000</div>
+          <div class="precio-oferta">$25.000</div> <button class="btn-comprar">Comprar</button>
+        </div>
+      </div>
+    </div> <!-- 🔁 Temporizador Script -->
+    <script> let duration = 5 * 60; const timerDisplay = document.getElementById("oferta-timer"); const countdown = setInterval(() => { const minutes = Math.floor(duration / 60); const seconds = duration % 60; timerDisplay.textContent = ${ minutes.toString().padStart(2, '0') }:${ seconds.toString().padStart(2, '0') }; duration--; if (duration < 0) clearInterval(countdown); }, 1000); </script>

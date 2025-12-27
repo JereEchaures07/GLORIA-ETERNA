@@ -1,0 +1,104 @@
+<div class="tienda-container">
+
+  <!-- ============================
+       PRODUCTOS
+  ============================ -->
+  <h2 class="titulo-destacados">Nuestras Casacas</h2>
+
+
+<!-- ============================
+     FILTROS
+============================ -->
+<div class="filtros-container" id="filtros">
+
+  <input 
+    type="text"
+    class="input-busqueda"
+    placeholder="Buscar productos..."
+    [(ngModel)]="busqueda"
+    (input)="filtrar()"
+  />
+
+  <select class="select-filtro"
+          [(ngModel)]="categoriaSeleccionada"
+          (change)="filtrar()">
+    <option value="">Todas las categorías</option>
+    <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+  </select>
+
+  <input 
+    type="number"
+    class="input-precio"
+    placeholder="Precio mínimo"
+    [(ngModel)]="precioMin"
+    (input)="filtrar()"
+  >
+
+  <input 
+    type="number"
+    class="input-precio"
+    placeholder="Precio máximo"
+    [(ngModel)]="precioMax"
+    (input)="filtrar()"
+  >
+
+</div>
+
+
+  <!-- ============================
+       GRID DE PRODUCTOS
+  ============================ -->
+  <div class="grid">
+
+    <div class="card" *ngFor="let p of productosFiltrados">
+
+      <!-- Imagen con bordes redondos, sin fondo gris -->
+      <div class="card-img-box">
+        <img 
+          *ngIf="p.imagen"
+          [src]="p.imagen"
+          [alt]="p.nombre"
+          class="card-img"
+        />
+      </div>
+
+      <!-- Botón favorito -->
+      <button class="fav-btn"
+              (click)="agregarFav(p)"
+              title="Favorito">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="20" height="20"
+             viewBox="0 0 17.503 15.625"
+             fill="#ff5e5e">
+          <path d="M8.752,15.625h0L1.383,8.162a4.824,4.824,0,0,1,0-6.762,4.679,4.679,0,0,1,6.674,0l.694.7.694-.7a4.678,4.678,0,0,1,6.675,0,4.825,4.825,0,0,1,0,6.762L8.752,15.624Z"/>
+        </svg>
+
+      </button>
+
+      <div class="card-body">
+
+        <h3>{{ p.nombre }}</h3>
+
+        <p class="descripcion">
+          {{ p.descripcion }}
+        </p>
+
+        <p class="precio">
+          $ {{ p.precio | number:'1.2-2' }}
+        </p>
+
+        <button class="btn-comprar"
+                (click)="agregar(p)">
+          Agregar al carrito
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  
+
+</div>

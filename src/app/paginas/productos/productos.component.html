@@ -1,0 +1,129 @@
+<div class="productos-container py-5"> 
+
+  <h2 class="titulo-principal text-center mb-4">Nuestras Casacas</h2>
+
+  <!-- ====================== -->
+  <!--      FILTROS BONITOS   -->
+  <!-- ====================== -->
+
+  <div class="filtro-wrapper">
+
+    <!-- Buscar -->
+    <div class="filtro-linea filtro-animado">
+      <h3 class="filtro-titulo">Buscar</h3>
+
+      <div class="filtro-input-box">
+        <span class="filtro-input-icon">
+          <!-- ICONO BUSCAR -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="#000" stroke-width="2"/>
+            <line x1="16.5" y1="16.5" x2="22" y2="22" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <input 
+          type="text" 
+          placeholder="Buscar por nombre" 
+          [(ngModel)]="busqueda"
+          (ngModelChange)="productosFiltradosFunc()" 
+          class="filtro-input">
+      </div>
+    </div>
+
+    <!-- Precios -->
+    <div class="filtro-linea filtro-animado">
+      <h3 class="filtro-titulo">Precio</h3>
+
+      <!-- MIN -->
+      <div class="filtro-input-box">
+        <span class="filtro-input-icon">
+          <!-- ICONO PRECIO -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1V23M17 5H9.5C7 5 5 7 5 9.5C5 12 7 14 9.5 14H14.5C17 14 19 16 19 18.5C19 21 17 23 14.5 23H7" 
+                  stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <input 
+          type="number" 
+          placeholder="Precio mínimo" 
+          [(ngModel)]="precioMin"
+          (ngModelChange)="productosFiltradosFunc()" 
+          class="filtro-input">
+      </div>
+
+      <!-- MAX -->
+      <div class="filtro-input-box">
+        <span class="filtro-input-icon">
+          <!-- ICONO PRECIO -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1V23M17 5H9.5C7 5 5 7 5 9.5C5 12 7 14 9.5 14H14.5C17 14 19 16 19 18.5C19 21 17 23 14.5 23H7" 
+                  stroke="#000" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+
+        <input 
+          type="number" 
+          placeholder="Precio máximo" 
+          [(ngModel)]="precioMax"
+          (ngModelChange)="productosFiltradosFunc()" 
+          class="filtro-input">
+      </div>
+    </div>
+
+    <!-- Categorías -->
+    <div class="filtro-linea filtro-animado">
+      <h3 class="filtro-titulo">Categoría</h3>
+
+      <div class="categoria-select-box">
+
+        <span class="categoria-select-icon">
+          <!-- ICONO CATEGORÍA -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="6" stroke="#000" stroke-width="2"/>
+            <rect x="3" y="15" width="18" height="6" stroke="#000" stroke-width="2"/>
+            <rect x="3" y="9" width="18" height="6" stroke="#000" stroke-width="2"/>
+          </svg>
+        </span>
+
+        <select 
+          [(ngModel)]="categoria"
+          (ngModelChange)="productosFiltradosFunc()" 
+          class="categoria-select">
+          <option value="">Todas las categorías</option>
+          <option value="Argentina">Argentina</option>
+          <option value="River">River Plate</option>
+          <option value="Boca">Boca Juniors</option>
+          <option value="Resto del mundo">Resto del mundo</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ====================== -->
+  <!--   LISTA DE PRODUCTOS   -->
+  <!-- ====================== -->
+
+  <div class="card-container-matrix">
+    <ng-container *ngFor="let producto of productosFiltrados">
+      <div *ngIf="producto.disponible" class="card-matrix">
+
+        <img [src]="producto.imagen" alt="Imagen de {{ producto.nombre }}" class="card-img">
+
+        <div class="card-info">
+          <div class="nombre">{{ producto.nombre }}</div>
+          <div class="descripcion">{{ producto.descripcion }}</div>
+          <div class="precio">{{ producto.precio | currency:'$':'symbol':'1.0-0' }}</div>
+        </div>
+
+        <div class="btn-group">
+          <button (click)="agregarAlCarrito(producto)">Agregar al carro</button>
+          <button (click)="agregarAFavoritos(producto)">❤️ Favoritos</button>
+        </div>
+
+      </div>
+    </ng-container>
+  </div>
+
+</div>

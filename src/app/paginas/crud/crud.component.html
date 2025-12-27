@@ -1,0 +1,99 @@
+<div class="crud-container dark-form">
+
+  <h2>{{ editMode ? 'Editar Producto' : 'Crear Producto' }}</h2>
+
+  <form [formGroup]="productoForm" (ngSubmit)="enviarFormulario()" class="form">
+
+    <!-- Nombre -->
+    <div class="form-row">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        <input type="text" placeholder="Nombre" formControlName="nombre">
+      </div>
+    </div>
+
+    <!-- Descripción -->
+    <div class="form-row">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18v2H3V3zm0 4h18v2H3V7zm0 4h18v2H3v-2zm0 4h18v2H3v-2zm0 4h18v2H3v-2z"/></svg>
+        <textarea placeholder="Descripción" formControlName="descripcion"></textarea>
+      </div>
+    </div>
+
+    <!-- Precio -->
+    <div class="form-row">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 1C5.93 1 1 5.93 1 12s4.93 11 11 11 11-4.93 11-11S18.07 1 12 1zm1 17h-2v-2h2v2zm0-4h-2V7h2v7z"/></svg>
+        <input type="number" placeholder="Precio" formControlName="precio">
+      </div>
+    </div>
+
+    <!-- Imagen -->
+    <div class="form-row">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14l4-4h12c1.1 0 2-.9 2-2z"/></svg>
+        <input type="text" placeholder="URL Imagen" formControlName="imagen">
+      </div>
+    </div>
+
+    <!-- Categoría -->
+    <div class="form-row">
+      <div class="input-icon">
+        <svg viewBox="0 0 24 24"><path d="M10 4H2v16h20V6H12l-2-2z"/></svg>
+        <input type="text" placeholder="Categoría" formControlName="categoria">
+      </div>
+    </div>
+
+    <!-- SWITCHES -->
+    <div class="switches-group">
+      <label><input type="checkbox" formControlName="destacado">  Destacado</label>
+      <label><input type="checkbox" formControlName="oferta"> Oferta</label>
+      <label><input type="checkbox" formControlName="novedades">  Novedades</label>
+      <label><input type="checkbox" formControlName="disponible">  Disponible</label>
+    </div>
+
+    <!-- Botones -->
+    <div class="buttons">
+      <button type="submit">{{ editMode ? 'Actualizar' : 'Crear' }}</button>
+      <button *ngIf="editMode" type="button" (click)="cancelarEdicion()" class="secondary">Cancelar</button>
+    </div>
+
+  </form>
+
+  <hr>
+
+  <!-- Tabla de productos -->
+  <h2>Productos cargados</h2>
+  <table class="items-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Destacado</th>
+        <th>Oferta</th>
+        <th>Novedades</th>
+        <th>Categoría</th>
+        <th>Imagen</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of productos">
+        <td>{{ item.id }}</td>
+        <td>{{ item.nombre }}</td>
+        <td>${{ item.precio }}</td>
+        <td>{{ item.destacado == 1 ? ' Sí' : 'No' }}</td>
+        <td>{{ item.oferta == 1 ? ' Sí' : 'No' }}</td>
+        <td>{{ item.novedades == 1 ? ' Sí' : 'No' }}</td>
+        <td>{{ item.categoria }}</td>
+        <td><img [src]="item.imagen" width="55"></td>
+        <td class="actions">
+          <button class="secondary" (click)="editarProducto(item)">✏️</button>
+          <button class="danger" (click)="eliminarProducto(item.id)">🗑️</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

@@ -1,0 +1,69 @@
+<nav class="navbar">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="nav-logo" routerLink="/" (click)="isMenuOpen = false">
+      <img
+        src="be6fd096-2b53-472e-9cc3-7d14b6ca6079.png"
+        alt="Logo"
+        class="nav-logo-img"
+      />
+      GLORIA ETERNA
+    </a>
+
+    <!-- ☰ Botón hamburguesa (solo mobile) -->
+    <button class="menu-toggle" (click)="isMenuOpen = !isMenuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <!-- Menú -->
+    <div class="nav-menu" [class.open]="isMenuOpen">
+
+      <!-- Menú izquierdo -->
+      <ul class="nav-left">
+        <li><a routerLink="/tienda" (click)="isMenuOpen = false">Casacas</a></li>
+        <li><a routerLink="/contacto" (click)="isMenuOpen = false">Contacto</a></li>
+        <li><a routerLink="/quienes somos" (click)="isMenuOpen = false">Nosotros</a></li>
+
+        <li *ngIf="esAdmin()">
+          <a routerLink="/crud" (click)="isMenuOpen = false">CRUD</a>
+        </li>
+      </ul>
+
+      <!-- Menú derecho -->
+      <ul class="nav-right">
+
+        <li *ngIf="!auth.isLoggedIn()">
+          <a routerLink="/login" (click)="isMenuOpen = false">Iniciar Sesión</a>
+        </li>
+
+        <li *ngIf="!auth.isLoggedIn()">
+          <a routerLink="/registro" (click)="isMenuOpen = false">Registrarse</a>
+        </li>
+
+        <li *ngIf="auth.isLoggedIn()">
+          <a (click)="logout(); isMenuOpen = false">Cerrar Sesión</a>
+        </li>
+
+        <li>
+          <a routerLink="/carrito" class="relative" (click)="isMenuOpen = false">
+            <i class="fa fa-cart-plus"></i>
+            <span *ngIf="cantidadProductos > 0" class="cart-count">
+              {{ cantidadProductos }}
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a routerLink="/favoritos" (click)="isMenuOpen = false">
+            <i class="fa fa-heart"></i>
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

@@ -1,0 +1,149 @@
+<div class="registro-container">
+  <div class="registro-card">
+    <h2 class="titulo">Registrarse</h2>
+
+    <form (ngSubmit)="registrar()">
+
+      <!-- Nombre y Apellido -->
+      <div class="fila">
+        <div class="campo">
+          <i class="fa fa-user"></i>
+          <input
+            type="text"
+            placeholder="Ingresá tu nombre"
+            name="nombre"
+            [(ngModel)]="nuevoUsuario.nombre"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <i class="fa fa-user"></i>
+          <input
+            type="text"
+            placeholder="Ingresá tu apellido"
+            name="apellido"
+            [(ngModel)]="nuevoUsuario.apellido"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Email y Dirección -->
+      <div class="fila">
+        <div class="campo">
+          <i class="fa fa-envelope"></i>
+          <input
+            type="email"
+            placeholder="ejemplo@gmail.com"
+            name="email"
+            [(ngModel)]="nuevoUsuario.email"
+            required
+          />
+        </div>
+
+        <div class="campo">
+          <i class="fa fa-home"></i>
+          <input
+            type="text"
+            placeholder="Calle y número"
+            name="direccion"
+            [(ngModel)]="nuevoUsuario.direccion"
+          />
+        </div>
+      </div>
+
+      <!-- Teléfono centrado -->
+      <div class="fila">
+        <div class="campo centrado">
+          <i class="fa fa-phone"></i>
+          <input
+            type="tel"
+            placeholder="(011) 1234-5678"
+            name="telefono"
+            [(ngModel)]="nuevoUsuario.telefono"
+          />
+        </div>
+      </div>
+
+      <!-- Provincia, Código Postal y Ciudad -->
+      <div class="fila">
+        <div class="campo">
+          <i class="fa fa-map-marker-alt"></i>
+          <input
+            type="text"
+            placeholder="Ej: Buenos Aires"
+            name="provincia"
+            [(ngModel)]="nuevoUsuario.provincia"
+          />
+        </div>
+
+        <div class="campo">
+          <i class="fa fa-envelope-open"></i>
+          <input
+            type="text"
+            placeholder="Ej: 1408"
+            name="codigoPostal"
+            [(ngModel)]="nuevoUsuario.codigoPostal"
+          />
+        </div>
+
+        <div class="campo">
+          <i class="fa fa-city"></i>
+          <input
+            type="text"
+            placeholder="Ej: Morón"
+            name="ciudad"
+            [(ngModel)]="nuevoUsuario.ciudad"
+          />
+        </div>
+      </div>
+
+      <!-- Usuario y Contraseña -->
+      <div class="fila">
+        <div class="campo">
+          <i class="fa fa-user-circle"></i>
+          <input
+            type="text"
+            placeholder="Elige tu usuario"
+            name="usuario"
+            [(ngModel)]="nuevoUsuario.usuario"
+          />
+        </div>
+
+        <div class="campo">
+          <i class="fa fa-lock"></i>
+          <input
+            type="password"
+            placeholder="••••••••"
+            name="password"
+            [(ngModel)]="nuevoUsuario.password"
+            minlength="4"
+            required
+          />
+          <small class="form-text">Mínimo 4 caracteres.</small>
+        </div>
+      </div>
+
+      <!-- Botón Crear cuenta -->
+      <div class="boton-contenedor">
+        <button type="submit" class="btn-registrar">Crear cuenta</button>
+      </div>
+
+      <!-- Mensaje de error -->
+      <p *ngIf="error" class="text-danger text-center mt-3">
+        {{ error }}
+      </p>  
+
+    </form>
+
+    <!-- Enlace a iniciar sesión -->
+    <div class="text-center mt-3">
+      <small>
+        ¿Ya tenés cuenta?
+        <a href="login">Iniciá sesión</a>
+      </small>
+    </div>
+
+  </div>
+</div>

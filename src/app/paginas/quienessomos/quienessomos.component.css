@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;900&display=swap');
+
+:host {
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  display: block;
+}
+
+
+.main-title {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.main-desc {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== WRAPPER GENERAL ===== */
+.about-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+}
+
+/* === HERO MEJORADO === */
+.about-hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+}
+
+.about-hero-text h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.about-hero-text p {
+  margin-top: 10px;
+  font-size: 1.3rem;
+  opacity: 0.9;
+}
+
+/* === ESTRELLAS DE RESEÑAS === */
+.review-stars {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: #ffb400;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+/* ===== SECCIONES GENERALES ===== */
+.about-section h2,
+.about-features h2,
+.about-team h2,
+.about-reviews h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  font-weight: 900;
+}
+
+/* ===== TEXTO ===== */
+.about-section {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  line-height: 1.8;
+  color: #222;
+}
+
+.about-section p {
+  margin-bottom: 15px;
+}
+
+/* ===== SPLIT MISION / VISION ===== */
+.about-split {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.split-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  width: 380px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: transform .3s ease;
+}
+
+.split-box:hover {
+  transform: translateY(-8px);
+}
+
+.split-box h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+/* ===== FEATURES ===== */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform .3s ease;
+}
+
+.feature-item:hover {
+  transform: translateY(-8px);
+}
+
+.feature-item img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+/* ===== TEAM ===== */
+.team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.team-card {
+  width: 260px;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  transition: transform .3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+}
+
+.team-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+/* ===== REVIEWS ===== */
+.reviews-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.review-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform .3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.review-img img {
+  width: 90px;
+  height: 90px;
+  margin-bottom: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #000;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.review-name {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-top: 5px;
+}

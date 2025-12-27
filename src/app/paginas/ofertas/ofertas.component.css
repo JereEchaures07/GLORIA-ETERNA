@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Fira+Code:wght@400;700&family=Poppins:wght@500;700&display=swap');
+
+/* Contenedor general de ofertas */
+.ofertas-section {
+  background-color: #ffffff;
+  color: #000;
+  padding: 40px 20px;
+  font-family: 'Fira Code', monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Título principal */
+.titulo-matrix-glow {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.8rem;
+  color: #000;
+  margin-bottom: 30px;
+  text-align: center;
+  text-shadow: 0 0 4px rgba(0,0,0,0.2);
+}
+
+/* Contador de oferta */
+.contador-oferta {
+  font-family: 'Fira Code', monospace;
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Contenedor de tarjetas */
+.ofertas-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* Tarjeta unificada estilo productos */
+.oferta-card {
+  background-color: #fefefe;
+  border: 2px solid #000; /* borde negro */
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  max-width: 300px;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.oferta-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+/* Imagen de la oferta */
+.oferta-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #000; /* borde negro */
+}
+
+/* Info de la oferta */
+.oferta-info .nombre {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  color: #000;
+  margin-bottom: 8px;
+}
+
+.oferta-info .descripcion {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 12px;
+}
+
+.oferta-info .precio-original {
+  text-decoration: line-through;
+  color: #888;
+  font-family: 'Poppins', sans-serif;
+  margin-bottom: 5px;
+}
+
+.oferta-info .precio-oferta {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #000;
+  margin-bottom: 12px;
+}
+
+/* Botón comprar */
+.btn-comprar {
+  background-color: #000;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 90%;
+  font-family: 'Fira Code', monospace;
+}
+
+.btn-comprar:hover {
+  background-color: #333;
+  transform: scale(1.05);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+
+/* Cinta de ofertas (opcional) */
+.cinta-ofertas-full {
+  width: 100vw;
+  overflow: hidden;
+  background-color: #fefefe;
+  border-top: 2px solid #000;
+  border-bottom: 2px solid #000;
+  padding: 12px 0;
+  position: relative;
+  margin-bottom: 20px;
+  z-index: 10;
+}
+
+.cinta-track {
+  display: flex;
+  animation: cintaScroll 25s linear infinite;
+  white-space: nowrap;
+}
+
+.cinta-item {
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0 60px;
+  white-space: nowrap;
+}
+
+@keyframes cintaScroll {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
